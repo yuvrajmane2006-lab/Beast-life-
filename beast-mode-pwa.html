@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="BEAST MODE">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="description" content="7-Day Aggressive Fat Loss Plan — 2 Hours Daily, No Excuses">
+<title>BEAST MODE — 7-Day Fat Loss Plan</title>
+
+<!-- Inline Manifest via JS blob -->
+<script>
+(function() {
+  const manifest = {
+    name: "BEAST MODE — 7-Day Fat Loss",
+    short_name: "BEAST MODE",
+    description: "Aggressive 7-day fat loss workout plan",
+    start_url: "./",
+    display: "standalone",
+    background_color: "#0a0a0a",
+    theme_color: "#FF2D2D",
+    orientation: "portrait",
+    icons: [
+      { src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' fill='%230a0a0a'/%3E%3Ctext x='50%25' y='55%25' font-size='120' text-anchor='middle' dominant-baseline='middle'%3E%F0%9F%94%A5%3C/text%3E%3C/svg%3E", sizes: "192x192", type: "image/svg+xml" },
+      { src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%230a0a0a'/%3E%3Ctext x='50%25' y='55%25' font-size='320' text-anchor='middle' dominant-baseline='middle'%3E%F0%9F%94%A5%3C/text%3E%3C/svg%3E", sizes: "512x512", type: "image/svg+xml" }
+    ]
+  };
+  const blob = new Blob([JSON.stringify(manifest)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('link');
+  link.rel = 'manifest';
+  link.href = url;
+  document.currentScript.parentNode.insertBefore(link, document.currentScript);
+})();
+</script>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap');
+
+  :root {
+    --black: #0a0a0a;
+    --charcoal: #111111;
+    --panel: #181818;
+    --border: #2a2a2a;
+    --red: #FF2D2D;
+    --orange: #FF6B00;
+    --yellow: #FFD700;
+    --green: #00E676;
+    --blue: #00B4FF;
+    --purple: #B966FF;
+    --white: #F5F5F5;
+    --muted: #888888;
+    --font-display: 'Bebas Neue', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body { height: 100%; overscroll-behavior: none; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: var(--font-body);
+    min-height: 100vh;
+    overflow-x: hidden;
+    padding-top: var(--safe-top);
+    padding-bottom: var(--safe-bottom);
+  }
+
+  /* INSTALL BANNER */
+  #install-banner {
+    display: none;
+    position: fixed;
+    bottom: calc(16px + var(--safe-bottom));
+    left: 16px; right: 16px;
+    background: linear-gradient(135deg, #1a0000, #2a0800);
+    border: 1px solid var(--red);
+    border-radius: 12px;
+    padding: 16px 20px;
+    z-index: 9999;
+    box-shadow: 0 8px 32px rgba(255,45,45,0.3);
+    animation: slideUp 0.3s ease;
+  }
+  @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  #install-banner.show { display: flex; align-items: center; gap: 12px; }
+  .install-icon { font-size: 28px; flex-shrink: 0; }
+  .install-text { flex: 1; }
+  .install-text strong { display: block; font-size: 14px; color: var(--white); }
+  .install-text span { font-size: 11px; color: var(--muted); font-family: var(--font-mono); }
+  .install-btns { display: flex; gap: 8px; flex-shrink: 0; }
+  .btn-install {
+    background: var(--red); color: white; border: none;
+    padding: 8px 16px; border-radius: 6px; font-size: 12px;
+    font-weight: 700; cursor: pointer; font-family: var(--font-mono);
+    letter-spacing: 1px;
+  }
+  .btn-dismiss {
+    background: none; color: var(--muted); border: 1px solid var(--border);
+    padding: 8px 12px; border-radius: 6px; font-size: 12px; cursor: pointer;
+  }
+
+  /* OFFLINE TOAST */
+  #offline-toast {
+    display: none;
+    position: fixed; top: calc(16px + var(--safe-top)); left: 50%; transform: translateX(-50%);
+    background: #1a1a00; border: 1px solid var(--yellow); color: var(--yellow);
+    padding: 10px 20px; border-radius: 20px; font-size: 12px;
+    font-family: var(--font-mono); letter-spacing: 1px; z-index: 9998;
+    white-space: nowrap;
+  }
+  #offline-toast.show { display: block; }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    padding: 52px 24px 36px;
+    text-align: center;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 50% 0%, #2a0000 0%, var(--black) 70%);
+    border-bottom: 1px solid var(--border);
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255,45,45,0.04) 39px, rgba(255,45,45,0.04) 40px);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-family: var(--font-mono); font-size: 10px;
+    letter-spacing: 4px; color: var(--red); text-transform: uppercase; margin-bottom: 10px;
+  }
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(56px, 14vw, 110px);
+    line-height: 0.9; color: var(--white); letter-spacing: 2px;
+    text-shadow: 0 0 40px rgba(255,45,45,0.5);
+  }
+  .hero-title span { color: var(--red); }
+  .hero-sub { font-family: var(--font-mono); font-size: 11px; color: var(--muted); margin-top: 14px; letter-spacing: 2px; }
+
+  /* STATS BAR */
+  .stats-bar { display: flex; flex-wrap: wrap; gap: 1px; background: var(--border); border-bottom: 1px solid var(--border); }
+  .stat { flex: 1; min-width: 90px; background: var(--charcoal); padding: 16px 12px; text-align: center; }
+  .stat-val { font-family: var(--font-display); font-size: 30px; line-height: 1; color: var(--red); }
+  .stat-label { font-size: 9px; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; margin-top: 3px; }
+
+  /* RULES */
+  .rules { background: #1a0000; border: 1px solid rgba(255,45,45,0.3); margin: 16px; border-radius: 8px; padding: 20px; }
+  .rules-title { font-family: var(--font-display); font-size: 24px; color: var(--red); letter-spacing: 2px; margin-bottom: 12px; }
+  .rule-item { display: flex; align-items: flex-start; gap: 12px; padding: 9px 0; border-bottom: 1px solid rgba(255,45,45,0.1); font-size: 13px; color: #ccc; }
+  .rule-item:last-child { border-bottom: none; }
+  .rule-dot { width: 6px; height: 6px; background: var(--red); border-radius: 50%; margin-top: 4px; flex-shrink: 0; box-shadow: 0 0 6px var(--red); }
+
+  /* STRUCTURE BAR */
+  .structure-bar { display: flex; margin: 0 16px 16px; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; height: 48px; }
+  .structure-seg { display: flex; align-items: center; justify-content: center; font-size: 10px; font-family: var(--font-mono); letter-spacing: 0.5px; font-weight: 700; text-transform: uppercase; gap: 4px; }
+  .seg-warmup  { flex: 15; background: #1a3a1a; color: var(--green); }
+  .seg-cardio  { flex: 60; background: #1a1a3a; color: var(--blue); }
+  .seg-weights { flex: 40; background: #2a1a00; color: var(--orange); }
+  .seg-finish  { flex: 5;  background: #3a001a; color: var(--purple); }
+
+  /* WEEK NAV */
+  .week-nav { display: flex; gap: 6px; padding: 0 16px 16px; }
+  .day-btn {
+    flex: 1; padding: 10px 4px; background: var(--panel); border: 1px solid var(--border);
+    color: var(--muted); font-family: var(--font-mono); font-size: 9px; cursor: pointer;
+    border-radius: 6px; text-align: center; transition: all 0.15s; letter-spacing: 0.5px;
+    touch-action: manipulation;
+  }
+  .day-btn .day-num { font-size: 18px; font-family: var(--font-display); display: block; margin-bottom: 2px; }
+  .day-btn.done-mark::after { content: '✓'; display: block; font-size: 10px; color: var(--green); margin-top: 2px; }
+
+  /* OVERALL PROGRESS */
+  .overall-progress { margin: 0 16px 16px; background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 18px; }
+  .prog-title { font-family: var(--font-display); font-size: 18px; letter-spacing: 1px; margin-bottom: 8px; }
+  .prog-label { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 11px; }
+  .prog-bar-outer { background: var(--border); border-radius: 3px; height: 8px; overflow: hidden; }
+  .prog-bar-inner { height: 100%; background: linear-gradient(90deg, var(--red), var(--orange)); border-radius: 3px; transition: width 0.5s ease; }
+
+  /* DAY CARD */
+  .day-card { margin: 0 16px 16px; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; display: none; }
+  .day-card.active { display: block; }
+  .day-header { padding: 20px; display: flex; align-items: center; gap: 16px; border-bottom: 1px solid var(--border); }
+  .day-badge { font-family: var(--font-display); font-size: 56px; line-height: 1; opacity: 0.12; }
+  .day-info h2 { font-family: var(--font-display); font-size: 26px; letter-spacing: 2px; line-height: 1; }
+  .day-info p { font-size: 12px; color: var(--muted); margin-top: 4px; font-family: var(--font-mono); }
+  .day-done-badge { display: none; font-family: var(--font-mono); font-size: 9px; letter-spacing: 2px; color: var(--green); background: rgba(0,230,118,0.1); border: 1px solid rgba(0,230,118,0.3); padding: 3px 10px; border-radius: 20px; margin-top: 6px; }
+
+  .section-block { border-bottom: 1px solid var(--border); overflow: hidden; }
+  .section-block:last-child { border-bottom: none; }
+  .section-toggle { width: 100%; background: none; border: none; color: var(--white); padding: 16px 20px; display: flex; align-items: center; gap: 10px; cursor: pointer; text-align: left; transition: background 0.15s; touch-action: manipulation; }
+  .section-toggle:active { background: rgba(255,255,255,0.05); }
+  .section-icon { font-size: 18px; }
+  .section-name { font-family: var(--font-display); font-size: 20px; letter-spacing: 1px; flex: 1; }
+  .section-dur { font-family: var(--font-mono); font-size: 10px; color: var(--muted); letter-spacing: 1px; }
+  .section-arrow { font-size: 11px; color: var(--muted); transition: transform 0.2s; }
+  .section-toggle.open .section-arrow { transform: rotate(180deg); }
+  .section-content { display: none; padding: 0 20px 16px; animation: slideDown 0.2s ease; }
+  .section-content.open { display: block; }
+  @keyframes slideDown { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .color-red .section-name { color: var(--red); }
+  .color-orange .section-name { color: var(--orange); }
+  .color-yellow .section-name { color: var(--yellow); }
+  .color-blue .section-name { color: var(--blue); }
+  .color-green .section-name { color: var(--green); }
+
+  .exercise-list { list-style: none; }
+  .exercise-item { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid rgba(255,255,255,0.04); font-size: 13px; }
+  .exercise-item:last-child { border-bottom: none; }
+  .exercise-check {
+    width: 24px; height: 24px; border: 1px solid var(--border); border-radius: 4px;
+    cursor: pointer; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s; background: none; touch-action: manipulation; min-width: 24px;
+  }
+  .exercise-check.checked { background: var(--green); border-color: var(--green); }
+  .exercise-check.checked::after { content: '✓'; color: #000; font-size: 14px; font-weight: 900; }
+  .exercise-name { flex: 1; line-height: 1.4; }
+  .exercise-name.done { color: var(--muted); text-decoration: line-through; }
+  .exercise-sets { font-family: var(--font-mono); font-size: 10px; color: var(--muted); background: var(--panel); padding: 3px 8px; border-radius: 3px; white-space: nowrap; }
+
+  /* RESULTS */
+  .results-section { margin: 0 16px 16px; }
+  .results-title { font-family: var(--font-display); font-size: 24px; letter-spacing: 2px; margin-bottom: 12px; color: var(--green); }
+  .results-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .result-card { background: var(--panel); border: 1px solid var(--border); border-radius: 6px; padding: 14px; text-align: center; }
+  .result-val { font-family: var(--font-display); font-size: 26px; color: var(--green); }
+  .result-val span { font-size: 14px; }
+  .result-label { font-size: 9px; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; margin-top: 3px; }
+  .result-sub { font-size: 10px; color: var(--orange); margin-top: 3px; font-family: var(--font-mono); }
+
+  /* DIET */
+  .diet-section { margin: 0 16px 16px; background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 20px; }
+  .diet-title { font-family: var(--font-display); font-size: 24px; letter-spacing: 2px; color: var(--orange); margin-bottom: 14px; }
+  .diet-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .diet-item { background: var(--charcoal); border-radius: 6px; padding: 12px; font-size: 12px; }
+  .diet-item .emoji { font-size: 20px; display: block; margin-bottom: 4px; }
+  .diet-item strong { display: block; font-size: 13px; margin-bottom: 2px; }
+  .diet-item span { color: var(--muted); font-size: 11px; }
+
+  /* ACTIONS */
+  .actions { display: flex; gap: 10px; padding: 0 16px 40px; flex-wrap: wrap; }
+  .btn { padding: 14px 20px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; border-radius: 6px; transition: all 0.15s; border: 1px solid transparent; touch-action: manipulation; flex: 1; text-align: center; }
+  .btn-primary { background: var(--red); color: #fff; border-color: var(--red); }
+  .btn-primary:active { background: #cc0000; }
+  .btn-outline { background: none; color: var(--white); border-color: var(--border); }
+  .btn-outline:active { background: rgba(255,255,255,0.05); }
+
+  /* SECTION LABEL */
+  .section-label { padding: 0 16px 6px; font-family: var(--font-mono); font-size: 9px; letter-spacing: 3px; color: var(--muted); text-transform: uppercase; }
+</style>
+</head>
+<body>
+
+<!-- INSTALL BANNER -->
+<div id="install-banner">
+  <div class="install-icon">💪</div>
+  <div class="install-text">
+    <strong>Add to Home Screen</strong>
+    <span>INSTALL AS APP · WORKS OFFLINE</span>
+  </div>
+  <div class="install-btns">
+    <button class="btn-install" id="btn-install">INSTALL</button>
+    <button class="btn-dismiss" id="btn-dismiss">✕</button>
+  </div>
+</div>
+
+<!-- OFFLINE TOAST -->
+<div id="offline-toast">⚡ OFFLINE MODE — All data saved locally</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">⚡ AGGRESSIVE FAT LOSS PROTOCOL</div>
+  <div class="hero-title">BEAST<br><span>MODE</span></div>
+  <div class="hero-sub">7-DAY PLAN · 2 HOURS DAILY · NO EXCUSES</div>
+</div>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat"><div class="stat-val">117<span style="font-size:14px">kg</span></div><div class="stat-label">Start Weight</div></div>
+  <div class="stat"><div class="stat-val">2H</div><div class="stat-label">Daily</div></div>
+  <div class="stat"><div class="stat-val">1800</div><div class="stat-label">Calories</div></div>
+  <div class="stat"><div class="stat-val" style="color:var(--green)">−10</div><div class="stat-label">Month 1</div></div>
+</div>
+
+<!-- RULES -->
+<div class="rules">
+  <div class="rules-title">⚠️ BEAST RULES</div>
+  <div class="rule-item"><div class="rule-dot"></div><div>2 HOURS DAILY — NO SKIP. Zero excuses.</div></div>
+  <div class="rule-item"><div class="rule-dot"></div><div>Heart rate sweaty, breathing hard the whole time.</div></div>
+  <div class="rule-item"><div class="rule-dot"></div><div>30–40 sec rest MAX between sets.</div></div>
+  <div class="rule-item"><div class="rule-dot"></div><div>Pain ≠ Injury → Injury = STOP immediately.</div></div>
+  <div class="rule-item"><div class="rule-dot"></div><div>Sleep 7+ hours — non-negotiable.</div></div>
+</div>
+
+<!-- STRUCTURE -->
+<div class="section-label">DAILY STRUCTURE</div>
+<div class="structure-bar">
+  <div class="structure-seg seg-warmup">🔥15m</div>
+  <div class="structure-seg seg-cardio">🏃 CARDIO 60m</div>
+  <div class="structure-seg seg-weights">💪 WEIGHTS 40m</div>
+  <div class="structure-seg seg-finish">⚡5</div>
+</div>
+
+<!-- PROGRESS -->
+<div class="overall-progress">
+  <div class="prog-title">WEEKLY PROGRESS</div>
+  <div class="prog-label">
+    <span id="prog-text" style="font-family:var(--font-mono);font-size:11px;color:var(--muted)">0 of 7 days complete</span>
+    <span id="prog-pct" style="font-family:var(--font-display);font-size:22px;color:var(--orange)">0%</span>
+  </div>
+  <div class="prog-bar-outer"><div class="prog-bar-inner" id="prog-bar" style="width:0%"></div></div>
+</div>
+
+<!-- WEEK NAV -->
+<div class="week-nav" id="week-nav"></div>
+
+<!-- DAY CARDS -->
+<div id="day-cards"></div>
+
+<!-- RESULTS -->
+<div class="results-section">
+  <div class="results-title">📉 EXPECTED RESULTS</div>
+  <div class="results-grid">
+    <div class="result-card"><div class="result-val">−3<span>to</span>−4<span>kg</span></div><div class="result-label">Week 1</div><div class="result-sub">Water + Fat</div></div>
+    <div class="result-card"><div class="result-val">−8<span>to</span>−10<span>kg</span></div><div class="result-label">Month 1</div><div class="result-sub">Pure Fat Loss</div></div>
+    <div class="result-card"><div class="result-val">−22<span>to</span>−26<span>kg</span></div><div class="result-label">3 Months</div><div class="result-sub">Major Change</div></div>
+    <div class="result-card"><div class="result-val" style="color:var(--green)">✓BMI</div><div class="result-label">Month 6</div><div class="result-sub">Normal Range</div></div>
+  </div>
+</div>
+
+<!-- DIET -->
+<div class="diet-section">
+  <div class="diet-title">🍽️ CUTTING DIET</div>
+  <div class="diet-grid">
+    <div class="diet-item"><span class="emoji">🥩</span><strong>Protein Heavy</strong><span>Chicken, eggs, fish every meal</span></div>
+    <div class="diet-item"><span class="emoji">🚫</span><strong>Zero Sugar</strong><span>No drinks, sweets, juice</span></div>
+    <div class="diet-item"><span class="emoji">🚫</span><strong>No Bakery</strong><span>No bread, biscuits, maida</span></div>
+    <div class="diet-item"><span class="emoji">🫙</span><strong>No Oil Food</strong><span>Boiled, grilled, air-fried</span></div>
+    <div class="diet-item"><span class="emoji">💧</span><strong>4L Water/day</strong><span>Start with 1L warm water</span></div>
+    <div class="diet-item"><span class="emoji">⏰</span><strong>8AM–8PM Window</strong><span>16:8 intermittent fasting</span></div>
+  </div>
+</div>
+
+<!-- ACTIONS -->
+<div class="actions">
+  <button class="btn btn-primary" onclick="shareApp()">📤 SHARE APP</button>
+  <button class="btn btn-outline" onclick="resetAll()">↺ RESET WEEK</button>
+</div>
+
+<script>
+// ─── DATA ───────────────────────────────────────────────
+const days = [
+  { num:1, name:"LEGS + HEAVY CARDIO", emoji:"🟥", accent:"#FF2D2D", focus:"Lower body strength + sustained fat burn",
+    sections:[
+      { icon:"🔥", name:"WARM-UP", dur:"15 MIN", color:"color-green", exercises:[
+        {name:"Treadmill walk",sets:"5 min"},{name:"Dynamic leg swings",sets:"10 each"},
+        {name:"Hip circles + knee rotations",sets:"2×10"},{name:"Bodyweight squats",sets:"20 reps"}]},
+      { icon:"🏃", name:"CARDIO", dur:"60 MIN", color:"color-blue", exercises:[
+        {name:"Incline treadmill walk (6–6.5 km/h)",sets:"Incline 6–10%"},
+        {name:"No breaks — keep moving",sets:"60 min solid"}]},
+      { icon:"💪", name:"WEIGHTS", dur:"40 MIN", color:"color-orange", exercises:[
+        {name:"Leg Press",sets:"4×15"},{name:"Walking Lunges",sets:"3×20 steps"},
+        {name:"Seated Leg Curl",sets:"3×15"},{name:"Standing Calf Raises",sets:"4×20"}]},
+      { icon:"⚡", name:"FINISHER", dur:"5 MIN", color:"color-red", exercises:[
+        {name:"Fast cycling — ZERO REST",sets:"5 min"}]}
+    ]
+  },
+  { num:2, name:"CHEST + ARMS + HIIT", emoji:"🟧", accent:"#FF6B00", focus:"Upper body push + high-intensity interval burn",
+    sections:[
+      { icon:"🔥", name:"WARM-UP", dur:"10 MIN", color:"color-green", exercises:[
+        {name:"Arm circles + shoulder rolls",sets:"2×15"},{name:"Jumping jacks",sets:"30 reps"},
+        {name:"Band pull-aparts",sets:"2×15"}]},
+      { icon:"🏃", name:"CARDIO", dur:"30 MIN", color:"color-blue", exercises:[
+        {name:"Cross trainer — moderate steady pace",sets:"30 min"}]},
+      { icon:"💪", name:"WEIGHTS", dur:"40 MIN", color:"color-orange", exercises:[
+        {name:"Chest Press",sets:"4×12"},{name:"Incline Dumbbell Press",sets:"3×12"},
+        {name:"Cable Fly",sets:"3×15"},{name:"Bicep Curls",sets:"3×12"},
+        {name:"Tricep Rope Pushdown",sets:"3×12"}]},
+      { icon:"⚡", name:"HIIT", dur:"30 MIN", color:"color-red", exercises:[
+        {name:"1 min FAST walk → 1 min slow",sets:"×15 rounds"},
+        {name:"No sitting — keep HR up",sets:"30 min total"}]}
+    ]
+  },
+  { num:3, name:"BACK + CORE + LONG CARDIO", emoji:"🟨", accent:"#FFD700", focus:"Pull strength + core + endurance",
+    sections:[
+      { icon:"🔥", name:"WARM-UP", dur:"10 MIN", color:"color-green", exercises:[
+        {name:"Cat-cow stretches",sets:"10 reps"},{name:"Shoulder + lat mobility",sets:"2×10"},
+        {name:"Resistance band rows",sets:"2×15"}]},
+      { icon:"🏃", name:"CARDIO", dur:"60 MIN", color:"color-blue", exercises:[
+        {name:"Cycling — steady pace, NO stopping",sets:"60 min"},
+        {name:"Resistance: moderate-high",sets:"Maintain cadence"}]},
+      { icon:"💪", name:"WEIGHTS", dur:"40 MIN", color:"color-orange", exercises:[
+        {name:"Lat Pulldown",sets:"4×12"},{name:"Seated Cable Row",sets:"4×12"},
+        {name:"Face Pull",sets:"3×15"},{name:"Back Extension",sets:"3×12"}]},
+      { icon:"🔥", name:"CORE", dur:"10 MIN", color:"color-red", exercises:[
+        {name:"Plank",sets:"3×45 sec"},{name:"Hanging Knee Raise",sets:"3×15"}]}
+    ]
+  },
+  { num:4, name:"FULL BODY BURN 🔥", emoji:"🟦", accent:"#00B4FF", focus:"Maximum calorie burn — circuit, no rest",
+    sections:[
+      { icon:"🔥", name:"WARM-UP", dur:"10 MIN", color:"color-green", exercises:[
+        {name:"Light jog or brisk walk",sets:"5 min"},{name:"Full body dynamic stretch",sets:"5 min"}]},
+      { icon:"🏃", name:"CARDIO", dur:"40 MIN", color:"color-blue", exercises:[
+        {name:"Incline walk OR cross trainer",sets:"40 min steady"}]},
+      { icon:"💪", name:"CIRCUIT (4 ROUNDS — NO REST)", dur:"50 MIN", color:"color-orange", exercises:[
+        {name:"Squats",sets:"×15 reps"},{name:"Push-ups (knees ok)",sets:"×12 reps"},
+        {name:"Lat Pulldown",sets:"×12 reps"},{name:"Shoulder Press",sets:"×12 reps"},
+        {name:"Crunches",sets:"×20 reps"}]},
+      { icon:"⚡", name:"FINISHER", dur:"5 MIN", color:"color-red", exercises:[
+        {name:"Battle Ropes — ALL OUT",sets:"5 min no mercy"}]}
+    ]
+  },
+  { num:5, name:"SHOULDERS + ARMS + SPEED", emoji:"🟪", accent:"#B966FF", focus:"Upper body sculpt + metabolism spike",
+    sections:[
+      { icon:"🔥", name:"WARM-UP", dur:"10 MIN", color:"color-green", exercises:[
+        {name:"Shoulder mobility drill",sets:"2×10"},{name:"Band lateral raises",sets:"2×15"},
+        {name:"Arm cross-body swings",sets:"20 reps"}]},
+      { icon:"🏃", name:"CARDIO", dur:"30 MIN", color:"color-blue", exercises:[
+        {name:"Treadmill brisk walk",sets:"5–6 km/h flat"}]},
+      { icon:"💪", name:"WEIGHTS", dur:"45 MIN", color:"color-orange", exercises:[
+        {name:"Shoulder Press (machine)",sets:"4×12"},{name:"Lateral Raises",sets:"4×15"},
+        {name:"Rear Delt Fly",sets:"3×15"},{name:"Barbell Curls",sets:"3×12"},
+        {name:"Tricep Dips (assisted)",sets:"3×10"}]},
+      { icon:"⚡", name:"SPEED CARDIO", dur:"15 MIN", color:"color-red", exercises:[
+        {name:"Fast cycling OR rowing — ALL OUT",sets:"15 min"}]}
+    ]
+  },
+  { num:6, name:"EXTREME CARDIO DAY 🧨", emoji:"🟥", accent:"#FF2D2D", focus:"Fat melting mega-session — 3 machine circuit",
+    sections:[
+      { icon:"🔥", name:"WARM-UP", dur:"10 MIN", color:"color-green", exercises:[
+        {name:"Easy walk + full stretch",sets:"10 min"}]},
+      { icon:"🏃", name:"CARDIO BLOCK 1", dur:"30 MIN", color:"color-blue", exercises:[
+        {name:"Treadmill incline walk",sets:"6–8% incline, 5.5 km/h"}]},
+      { icon:"🏃", name:"CARDIO BLOCK 2", dur:"20 MIN", color:"color-blue", exercises:[
+        {name:"Cross trainer — high resistance",sets:"20 min no stop"}]},
+      { icon:"🏃", name:"CARDIO BLOCK 3", dur:"20 MIN", color:"color-blue", exercises:[
+        {name:"Cycling — push the resistance",sets:"20 min finish strong"}]},
+      { icon:"🔥", name:"CORE + STRETCH", dur:"10 MIN", color:"color-red", exercises:[
+        {name:"Plank",sets:"4×45 sec"},{name:"Full body stretching",sets:"10 min"}]}
+    ]
+  },
+  { num:7, name:"ACTIVE RECOVERY", emoji:"🟩", accent:"#00E676", focus:"Repair, rebuild, come back stronger",
+    sections:[
+      { icon:"🚶", name:"WALKING", dur:"45–60 MIN", color:"color-green", exercises:[
+        {name:"Outdoor walk — relaxed, fresh air",sets:"45–60 min"},
+        {name:"No treadmill — get outside",sets:"Nature mode ON"}]},
+      { icon:"🧘", name:"STRETCHING", dur:"20 MIN", color:"color-blue", exercises:[
+        {name:"Quad & hamstring stretch",sets:"3×30 sec each"},{name:"Hip flexor stretch",sets:"3×30 sec"},
+        {name:"Chest & shoulder opener",sets:"2×30 sec"},{name:"Child's pose + cobra",sets:"3×30 sec"}]},
+      { icon:"🔄", name:"FOAM ROLLING", dur:"10 MIN", color:"color-orange", exercises:[
+        {name:"IT band + quads roll",sets:"2 min each leg"},
+        {name:"Upper back roll",sets:"2 min"},{name:"Calves + glutes",sets:"1 min each"}]}
+    ]
+  }
+];
+
+const dayColors = ['#FF2D2D','#FF6B00','#FFD700','#00B4FF','#B966FF','#FF2D2D','#00E676'];
+const state = {};
+
+// ─── BUILD UI ────────────────────────────────────────────
+function initApp() {
+  const navEl = document.getElementById('week-nav');
+  const cardsEl = document.getElementById('day-cards');
+
+  days.forEach((day, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'day-btn' + (i === 0 ? ' active' : '');
+    if (i === 0) { btn.style.borderColor = dayColors[0]; btn.style.color = dayColors[0]; }
+    btn.innerHTML = `<span class="day-num">${day.num}</span>D${day.num}`;
+    btn.id = 'nav-btn-' + i;
+    btn.onclick = () => selectDay(i);
+    navEl.appendChild(btn);
+
+    const card = document.createElement('div');
+    card.className = 'day-card' + (i === 0 ? ' active' : '');
+    card.id = 'card-' + i;
+    card.style.borderColor = dayColors[i] + '55';
+
+    const sectionsHTML = day.sections.map((s, si) => {
+      const exHTML = s.exercises.map((ex, ei) => `
+        <li class="exercise-item">
+          <div class="exercise-check" id="chk-${i}-${si}-${ei}" onclick="toggleCheck(${i},${si},${ei})"></div>
+          <span class="exercise-name" id="name-${i}-${si}-${ei}">${ex.name}</span>
+          <span class="exercise-sets">${ex.sets}</span>
+        </li>`).join('');
+      return `
+        <div class="section-block ${s.color}">
+          <button class="section-toggle" onclick="toggleSection(this)">
+            <span class="section-icon">${s.icon}</span>
+            <span class="section-name">${s.name}</span>
+            <span class="section-dur">${s.dur}</span>
+            <span class="section-arrow">▼</span>
+          </button>
+          <div class="section-content"><ul class="exercise-list">${exHTML}</ul></div>
+        </div>`;
+    }).join('');
+
+    card.innerHTML = `
+      <div class="day-header" style="background:linear-gradient(135deg,${dayColors[i]}11 0%,transparent 60%)">
+        <div class="day-badge" style="color:${dayColors[i]}">${day.num}</div>
+        <div class="day-info">
+          <h2 style="color:${dayColors[i]}">${day.name}</h2>
+          <p>${day.focus}</p>
+          <div class="day-done-badge" id="done-badge-${i}">✓ DAY COMPLETE</div>
+        </div>
+      </div>
+      <div class="day-body">${sectionsHTML}</div>`;
+    cardsEl.appendChild(card);
+  });
+
+  loadState();
+  updateProgress();
+  document.querySelectorAll('.day-card.active .section-toggle')[0]?.click();
+}
+
+function selectDay(i) {
+  document.querySelectorAll('.day-btn').forEach((b, j) => {
+    b.classList.remove('active');
+    b.style.borderColor = ''; b.style.color = '';
+  });
+  document.querySelectorAll('.day-card').forEach(c => c.classList.remove('active'));
+  const btn = document.querySelectorAll('.day-btn')[i];
+  btn.classList.add('active');
+  btn.style.borderColor = dayColors[i]; btn.style.color = dayColors[i];
+  document.getElementById('card-' + i).classList.add('active');
+  document.getElementById('card-' + i).scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function toggleSection(btn) {
+  btn.classList.toggle('open');
+  btn.nextElementSibling.classList.toggle('open');
+}
+
+function toggleCheck(d, s, e) {
+  const key = `${d}-${s}-${e}`;
+  state[key] = !state[key];
+  applyCheck(d, s, e, state[key]);
+  saveState(); updateProgress(); checkDayDone(d);
+  // haptic feedback
+  if (navigator.vibrate) navigator.vibrate(state[key] ? [10] : [5,5,5]);
+}
+
+function applyCheck(d, s, e, val) {
+  const chk = document.getElementById(`chk-${d}-${s}-${e}`);
+  const name = document.getElementById(`name-${d}-${s}-${e}`);
+  if (!chk) return;
+  if (val) { chk.classList.add('checked'); name.classList.add('done'); }
+  else     { chk.classList.remove('checked'); name.classList.remove('done'); }
+}
+
+function checkDayDone(d) {
+  const day = days[d];
+  let total = 0, done = 0;
+  day.sections.forEach((s, si) => s.exercises.forEach((_, ei) => { total++; if (state[`${d}-${si}-${ei}`]) done++; }));
+  const badge = document.getElementById(`done-badge-${d}`);
+  const navBtn = document.getElementById(`nav-btn-${d}`);
+  if (done === total && total > 0) {
+    badge.style.display = 'inline-block';
+    navBtn.classList.add('done-mark');
+  } else {
+    badge.style.display = 'none';
+    navBtn.classList.remove('done-mark');
+  }
+}
+
+function updateProgress() {
+  let daysComplete = 0;
+  days.forEach((day, d) => {
+    let total = 0, done = 0;
+    day.sections.forEach((s, si) => s.exercises.forEach((_, ei) => { total++; if (state[`${d}-${si}-${ei}`]) done++; }));
+    if (done === total && total > 0) daysComplete++;
+  });
+  const pct = Math.round((daysComplete / 7) * 100);
+  document.getElementById('prog-text').textContent = `${daysComplete} of 7 days complete`;
+  document.getElementById('prog-pct').textContent = pct + '%';
+  document.getElementById('prog-bar').style.width = pct + '%';
+}
+
+function saveState() {
+  try { localStorage.setItem('beast-mode-v2', JSON.stringify(state)); } catch(e) {}
+}
+function loadState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('beast-mode-v2') || '{}');
+    Object.keys(saved).forEach(k => {
+      state[k] = saved[k];
+      const p = k.split('-');
+      if (p.length === 3) applyCheck(...p.map(Number), saved[k]);
+    });
+    days.forEach((_, d) => checkDayDone(d));
+  } catch(e) {}
+}
+
+function resetAll() {
+  if (!confirm('Reset ALL progress for the week?')) return;
+  Object.keys(state).forEach(k => delete state[k]);
+  document.querySelectorAll('.exercise-check').forEach(c => c.classList.remove('checked'));
+  document.querySelectorAll('.exercise-name').forEach(n => n.classList.remove('done'));
+  document.querySelectorAll('.day-done-badge').forEach(b => b.style.display = 'none');
+  document.querySelectorAll('.day-btn').forEach(b => b.classList.remove('done-mark'));
+  saveState(); updateProgress();
+}
+
+function shareApp() {
+  if (navigator.share) {
+    navigator.share({ title: 'BEAST MODE — 7-Day Fat Loss Plan', text: '💪 Aggressive 7-day fat loss plan. 2 hours daily. No excuses. 🔥', url: window.location.href })
+      .catch(() => {});
+  } else {
+    navigator.clipboard?.writeText(window.location.href).then(() => alert('Link copied! Share it with your gym partner 💪'));
+  }
+}
+
+// ─── PWA: SERVICE WORKER (inline via blob) ───────────────
+const swCode = `
+const CACHE = 'beast-mode-v2';
+const ASSETS = [self.location.href];
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)));
+  self.skipWaiting();
+});
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))));
+  self.clients.claim();
+});
+self.addEventListener('fetch', e => {
+  e.respondWith(caches.match(e.request).then(r => r || fetch(e.request).then(res => {
+    const clone = res.clone();
+    caches.open(CACHE).then(c => c.put(e.request, clone));
+    return res;
+  }).catch(() => caches.match(e.request))));
+});
+`;
+if ('serviceWorker' in navigator) {
+  const blob = new Blob([swCode], {type:'text/javascript'});
+  const url = URL.createObjectURL(blob);
+  navigator.serviceWorker.register(url, {scope: './'}).catch(() => {});
+}
+
+// ─── PWA: INSTALL PROMPT ────────────────────────────────
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  const banner = document.getElementById('install-banner');
+  // Show after small delay
+  setTimeout(() => banner.classList.add('show'), 1500);
+});
+document.getElementById('btn-install').onclick = async () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  const { outcome } = await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  document.getElementById('install-banner').classList.remove('show');
+};
+document.getElementById('btn-dismiss').onclick = () => {
+  document.getElementById('install-banner').classList.remove('show');
+  localStorage.setItem('install-dismissed', '1');
+};
+// Don't show if already dismissed
+if (localStorage.getItem('install-dismissed')) {
+  document.getElementById('btn-dismiss').click();
+}
+window.addEventListener('appinstalled', () => {
+  document.getElementById('install-banner').classList.remove('show');
+});
+
+// ─── OFFLINE INDICATOR ──────────────────────────────────
+function showOffline() { document.getElementById('offline-toast').classList.add('show'); }
+function hideOffline() { document.getElementById('offline-toast').classList.remove('show'); }
+window.addEventListener('offline', showOffline);
+window.addEventListener('online', hideOffline);
+if (!navigator.onLine) showOffline();
+
+// ─── INIT ───────────────────────────────────────────────
+initApp();
+</script>
+</body>
+</html>
